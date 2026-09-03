@@ -1,6 +1,6 @@
 {
     "update_bit": 1,
-    "db_version": "v20260830_072544",
-    "db_url": "https://github.com/v3kt0r-87/HDB-Public/releases/download/v2026.08.30-072547/20260830_072544.zip",
+    "db_version": "v20260903_155620",
+    "db_url": "https://github.com/v3kt0r-87/HDB-Public/releases/download/v2026.09.03-155622/20260903_155620.zip",
     "notes": "Moveya SQLite FTS5 Master Nutrition Database"
 }
