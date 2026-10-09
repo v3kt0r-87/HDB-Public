@@ -3,9 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy - Mitham</title>
-  <meta name="description" content="Privacy Policy for Mitham - An offline-first nutrition and fitness tracking app by MithamLabs.">
+  <title>Privacy Policy - MithamFit</title>
+  <meta name="description" content="Privacy Policy for MithamFit - An offline-first nutrition and fitness tracking application by MithamLabs.">
   <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111726;
+      --surface-hover: #172033;
+      --border: #1e293b;
+      --border-accent: #334155;
+      --text: #94a3b8;
+      --text-heading: #f8fafc;
+      --primary: #818cf8;
+      --primary-dim: rgba(129, 140, 248, 0.12);
+      --accent: #38bdf8;
+      --radius: 12px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", system-ui, sans-serif;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -13,72 +28,109 @@
     }
 
     body {
-      background-color: #0c0a18;
-      color: #b2acc6;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
       font-size: 16px;
-      line-height: 1.75;
-      padding: 40px 20px 80px;
+      line-height: 1.7;
+      padding: 32px 16px 64px;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 680px;
+    .wrapper {
+      max-width: 760px;
       margin: 0 auto;
     }
 
+    /* Header */
     header {
-      margin-bottom: 40px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid #241c33;
+      padding-bottom: 28px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .tag {
-      display: inline-block;
-      font-size: 11px;
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: #c084fc;
-      background: #1c1330;
-      border: 1px solid #4c2d7a;
+      color: var(--primary);
+      background: var(--primary-dim);
+      border: 1px solid rgba(129, 140, 248, 0.25);
       padding: 4px 12px;
       border-radius: 9999px;
       margin-bottom: 16px;
     }
 
     h1 {
-      color: #f5f3ff;
-      font-size: 2rem;
+      color: var(--text-heading);
+      font-size: clamp(2rem, 4vw, 2.5rem);
       font-weight: 700;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
       margin-bottom: 8px;
     }
 
-    .date {
-      color: #7e7896;
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      color: #64748b;
       font-size: 14px;
     }
 
+    /* Feature Highlights */
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin: 24px 0 36px;
+    }
+
+    .highlight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .highlight-card strong {
+      display: block;
+      color: var(--text-heading);
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    /* Content Typography */
     h2 {
-      color: #f5f3ff;
+      color: var(--text-heading);
       font-size: 1.25rem;
       font-weight: 600;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
       margin-top: 36px;
       margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     p {
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     strong {
-      color: #f5f3ff;
+      color: var(--text-heading);
       font-weight: 600;
     }
 
     ul {
-      margin: 0 0 16px 22px;
+      margin: 0 0 16px 20px;
     }
 
     li {
@@ -86,161 +138,290 @@
     }
 
     a {
-      color: #c084fc;
-      text-decoration: underline;
-      text-underline-offset: 3px;
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.15s ease;
     }
 
     a:hover {
-      color: #e9d5ff;
+      color: #c7d2fe;
+      text-decoration: underline;
     }
 
+    /* Callout Card */
     .card {
-      background: #1b1426;
-      border: 1px solid #2d233e;
-      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       padding: 20px;
       margin: 20px 0;
     }
 
-    .card p:last-child {
+    .card.warning {
+      border-color: rgba(245, 158, 11, 0.3);
+      background: rgba(245, 158, 11, 0.05);
+    }
+
+    .card p:last-child,
+    .card ul:last-child {
       margin-bottom: 0;
     }
 
-    .attribution-title {
-      color: #f5f3ff;
+    .card-title {
+      color: var(--text-heading);
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
+      font-size: 15px;
     }
 
+    /* Owners Section */
+    .owners-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    .owner-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      transition: border-color 0.2s ease;
+    }
+
+    .owner-card:hover {
+      border-color: var(--border-accent);
+    }
+
+    .owner-name {
+      color: var(--text-heading);
+      font-weight: 600;
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .owner-org {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 12px;
+    }
+
+    .owner-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .owner-link-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      word-break: break-all;
+    }
+
+    .owner-link-row svg {
+      flex-shrink: 0;
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+      opacity: 0.7;
+    }
+
+    /* Footer */
     footer {
-      margin-top: 60px;
+      margin-top: 56px;
       padding-top: 24px;
-      border-top: 1px solid #241c33;
-      color: #6a6382;
-      font-size: 14px;
+      border-top: 1px solid var(--border);
+      color: #64748b;
+      font-size: 13px;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
     }
 
-    footer a {
-      color: #8c83a8;
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      color: #c084fc;
+    @media (max-width: 640px) {
+      body {
+        padding: 24px 16px 48px;
+      }
+      .highlights {
+        grid-template-columns: 1fr 1fr;
+      }
+      .owners-grid {
+        grid-template-columns: 1fr;
+      }
+      footer {
+        flex-direction: column;
+      }
     }
   </style>
 </head>
 <body>
 
-  <div class="container">
+  <div class="wrapper">
     <header>
-      <span class="tag">Mitham</span>
+      <span class="badge">MithamLabs</span>
       <h1>Privacy Policy</h1>
-      <div class="date">Last updated: September 18, 2026</div>
+      <div class="meta-bar">
+        <span>App: <strong>MithamFit</strong></span>
+        <span>&bull;</span>
+        <span>Last updated: October 9, 2026</span>
+      </div>
     </header>
 
+    <div class="highlights">
+      <div class="highlight-card">
+        <strong>100% Offline-First</strong>
+        Personal data stays on device
+      </div>
+      <div class="highlight-card">
+        <strong>No Accounts</strong>
+        No sign-up, login, or profiling
+      </div>
+      <div class="highlight-card">
+        <strong>Zero Tracking</strong>
+        No telemetry, ads, or sale of data
+      </div>
+      <div class="highlight-card">
+        <strong>Encrypted DB</strong>
+        AES-256 secured local database
+      </div>
+    </div>
+
     <p>
-      At <strong>Mitham</strong>, we believe your personal health and nutrition data should stay yours. We designed Mitham as an <strong>offline-first</strong> app. We do not require an account, we do not operate user servers, and <strong>we do not collect, track, or sell your personal data</strong>.
+      At <strong>MithamFit</strong>, we believe your personal health and nutrition data should stay exclusively yours. We designed MithamFit as an <strong>offline-first</strong> application. We do not require an account, we do not operate remote user databases, and <strong>we do not collect, track, share, or sell your personal data</strong>.
     </p>
 
-    <h2>1. Data Stored on Your Device</h2>
+    <h2>1. Ownership &amp; Maintainers</h2>
     <p>
-      Everything you log in the app is saved strictly inside your phone's local storage:
+      MithamFit is independently developed and owned by <strong>MithamLabs</strong>. The application and project are co-owned and maintained by:
+    </p>
+
+    <div class="owners-grid">
+      <div class="owner-card">
+        <div class="owner-name">Shankar Vallabhan</div>
+        <div class="owner-org">MithamLabs</div>
+        <div class="owner-links">
+          <div class="owner-link-row">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            <a href="mailto:shankarmanu@protonmail.com">shankarmanu@protonmail.com</a>
+          </div>
+          <div class="owner-link-row">
+            <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            <a href="https://github.com/v3kt0r-87" target="_blank" rel="noopener noreferrer">github.com/v3kt0r-87</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="owner-card">
+        <div class="owner-name">Priyanshu Pandey</div>
+        <div class="owner-org">MithamLabs</div>
+        <div class="owner-links">
+          <div class="owner-link-row">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            <a href="mailto:shen.priyanshu@gmail.com">shen.priyanshu@gmail.com</a>
+          </div>
+          <div class="owner-link-row">
+            <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            <a href="https://github.com/LordShenron" target="_blank" rel="noopener noreferrer">github.com/LordShenron</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2>2. Data Stored on Your Device</h2>
+    <p>
+      Everything you log in MithamFit is stored strictly on your local device storage:
     </p>
     <ul>
-      <li>Food logs and daily meals</li>
-      <li>Calories, protein, carbs, and fat totals</li>
-      <li>Workouts, exercises, sets, and reps</li>
-      <li>Body weight logs and custom goals</li>
+      <li>Food logs, daily meals, and timestamps</li>
+      <li>Calorie, protein, carbohydrate, and fat totals</li>
+      <li>Workouts, exercises, sets, weights, and repetitions</li>
+      <li>Body weight logs and personalized fitness targets</li>
       <li>Custom foods and personal recipes</li>
-      <li>App preferences and settings</li>
+      <li>Application settings and interface preferences</li>
     </ul>
     <p>
-      This data never leaves your device and is not uploaded to any external servers.
+      This data never leaves your device and is never uploaded to any remote server or cloud backup.
     </p>
 
-    <h2>2. Food Search &amp; FatSecret API</h2>
+    <h2>3. Food Search &amp; FatSecret Platform API</h2>
     <p>
-      Mitham comes with a built-in offline database. When you search for an item that is not in the offline database, the app searches online using the <strong>FatSecret Platform API</strong>.
+      MithamFit includes an offline nutrition database. If you search for an item not found locally, the app queries the <strong>FatSecret Platform API</strong> securely:
     </p>
     <ul>
-      <li><strong>What is sent:</strong> Only the specific search term (like a food name or barcode) is sent over a secure connection (HTTPS) to fetch nutrition information.</li>
-      <li><strong>What is not sent:</strong> We never send your food diary, meals, workouts, weight, or personal identity to FatSecret.</li>
-      <li><strong>Technical data:</strong> As with any internet search, FatSecret's servers receive standard network details (such as your IP address) to send the food results back to your device.</li>
+      <li><strong>What is sent:</strong> Only the specific query text (e.g., food name or barcode) over an encrypted HTTPS connection.</li>
+      <li><strong>What is NOT sent:</strong> We never transmit your food logs, journal, weight, workout logs, user identity, or device identifiers.</li>
+      <li><strong>Technical data:</strong> Standard HTTP transport data (such as IP address) is received by FatSecret's servers solely to route search results back to your device.</li>
     </ul>
 
     <div class="card">
-      <div class="attribution-title">Data Attribution</div>
+      <div class="card-title">Data Attribution</div>
       <p>
         This application includes nutrition and food data powered by FatSecret:<br>
         <strong>Powered by fatsecret nutrition API</strong> (<a href="https://www.fatsecret.com" target="_blank" rel="noopener noreferrer">https://www.fatsecret.com</a>)
       </p>
-      <p style="font-size: 14px; color: #8c83a8; margin-top: 8px;">
-        To learn how FatSecret handles search queries, visit the <a href="https://www.fatsecret.com/privacy-policy" target="_blank" rel="noopener noreferrer">FatSecret Privacy Policy</a>.
+      <p style="font-size: 14px; margin-top: 8px;">
+        To review FatSecret's privacy policies, visit the <a href="https://www.fatsecret.com/privacy-policy" target="_blank" rel="noopener noreferrer">FatSecret Privacy Policy</a>.
       </p>
     </div>
 
-    <h2>3. Permissions</h2>
-    <p>Mitham only requests the permissions needed to fetch food data:</p>
+    <h2>4. App Permissions</h2>
+    <p>MithamFit requests minimal permissions required for network search functionality:</p>
     <ul>
-      <li><strong>Internet Access:</strong> To search the FatSecret API for food data and check for offline database updates.</li>
-      <li><strong>Network State:</strong> To check whether your device is connected to the internet before searching.</li>
+      <li><strong>Internet Access:</strong> To query the FatSecret API for external food items and check offline database updates.</li>
+      <li><strong>Network State:</strong> To verify internet connectivity before initiating online search queries.</li>
     </ul>
     <p>
-      Mitham does not ask for or access your contacts, location, microphone, photos, or personal files.
+      MithamFit does not request or access location data, contacts, camera, microphone, photos, or storage outside its own sandboxed application directory.
     </p>
 
-    <h2>4. How to Delete Your Data</h2>
+    <h2>5. How to Delete Your Data</h2>
     <p>
-      Since all your data is stored on your device, you have complete control over it:
+      Since all records exist solely on your physical device, you maintain complete data sovereignty:
     </p>
     <ul>
-      <li>You can delete individual meals or workouts at any time inside the app.</li>
-      <li>To delete all data, go to your phone's <strong>Settings &gt; Apps &gt; Mitham &gt; Storage &gt; Clear Data</strong>, or simply <strong>uninstall the app</strong>.</li>
+      <li>Delete individual meals, items, or workouts directly inside the app interface.</li>
+      <li>To wipe all records completely: go to your device's <strong>Settings &gt; Apps &gt; MithamFit &gt; Storage &gt; Clear Data</strong>, or <strong>uninstall the app</strong>.</li>
     </ul>
     <p>
-      Once deleted, your data is gone permanently. Because we do not keep server backups, there are no copies left anywhere.
+      Because MithamFit does not sync with or maintain cloud servers, deleting your local application data permanently removes all traces of your logs.
     </p>
 
-    <h2>5. Security</h2>
-    <p>
-      We use standard security measures to protect your experience:
-    </p>
+    <h2>6. Security</h2>
     <ul>
-      <li>All online searches to FatSecret use encrypted HTTPS connections.</li>
-      <li>Our bundled offline food database files are secured with AES-256 encryption.</li>
-      <li>Your logged data is protected by your phone's built-in application sandbox.</li>
+      <li>All external API queries use encrypted HTTPS (TLS) connections.</li>
+      <li>Bundled offline database assets are protected using AES-256 encryption.</li>
+      <li>Local application data is isolated by Android / iOS operating system sandboxing.</li>
     </ul>
 
-    <h2>6. Children's Privacy</h2>
+    <h2>7. Children's Privacy</h2>
     <p>
-      Mitham does not collect personal information from anyone, including children under 13.
+      MithamFit does not collect personal information from anyone, including children under the age of 13.
     </p>
 
-    <h2>7. Health &amp; Medical Disclaimer</h2>
-    <div class="card">
+    <h2>8. Health &amp; Medical Disclaimer</h2>
+    <div class="card warning">
+      <div class="card-title">Wellness Disclaimer</div>
       <p>
-        Mitham is a self-tracking tool intended for general wellness and educational purposes only.
+        MithamFit is a personal self-tracking tool designed exclusively for general wellness, fitness logging, and informational purposes.
       </p>
-      <ul style="margin-bottom: 0;">
-        <li>Mitham is not a medical device and does not provide medical advice, diagnosis, or treatment.</li>
-        <li>Calorie calculations, macros, and assistant tips are estimates based on standard formulas.</li>
-        <li>Always consult a doctor or healthcare professional before making major changes to your diet or exercise routine.</li>
+      <ul>
+        <li>MithamFit is not a medical device and does not offer medical advice, diagnosis, or clinical treatment.</li>
+        <li>Nutritional values, daily targets, and estimates are computed using standard formulas and reference databases.</li>
+        <li>Always consult a certified healthcare professional before making major diet or workout modifications.</li>
       </ul>
     </div>
 
-    <h2>8. Contact</h2>
+    <h2>9. Contact &amp; Inquiries</h2>
     <p>
-      If you have any questions or feedback about this privacy policy, feel free to contact us:
+      For questions, support, or privacy inquiries, contact the team directly:
     </p>
     <p>
-      <strong>Developer:</strong> MithamLabs<br>
-      <strong>Email:</strong> <a href="mailto:feedback.mithamfitapp@gmail.com">feedback.mithamfitapp@gmail.com</a>
+      <strong>Organization:</strong> MithamLabs<br>
+      <strong>Contact &amp; Support Email:</strong> <a href="mailto:feedback.mithamfitapp@gmail.com">feedback.mithamfitapp@gmail.com</a>
     </p>
 
     <footer>
